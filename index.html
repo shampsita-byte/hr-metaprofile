@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Метапрограмний профіль — HR-тест (51 метапрограма) · Тетяна Біла</title>
+<meta name="description" content="Метапрограмний профіль співробітника чи кандидата за моделлю 51 метапрограми (Л. М. Холл, Б. Боденхамер). Рахунок у браузері, нічого не надсилається.">
+<meta name="theme-color" content="#1E4A45">
+<style>
+  :root {
+    --paper:#F4F1E8; --paper-2:#EDE9DC; --stone:#E1DCCE; --ink:#14201E;
+    --petrol:#1E4A45; --petrol-2:#2C635C; --brass:#B57F35; --brass-2:#9A6A28; --muted:#5D655F;
+    --bg:var(--paper); --bg-alt:var(--paper-2); --surface:#FBFAF4; --border:var(--stone);
+    --text:var(--ink); --text-soft:var(--muted); --accent:var(--brass); --accent-ink:var(--brass-2);
+    --brand:var(--petrol); --brand-2:var(--petrol-2); --on-brand:#F4F1E8;
+    --serif: Georgia, 'Times New Roman', 'Noto Serif', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --maxw: 720px; --step: clamp(1.02rem, 0.96rem + 0.3vw, 1.12rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0F1917; --bg-alt:#13201D; --surface:#182623; --border:#2A3733;
+      --text:#E9E9E1; --text-soft:#9BA79F; --accent:#D5A458; --accent-ink:#E4BC79;
+      --brand:#3B7C73; --brand-2:#4E948A; --on-brand:#0F1917; }
+  }
+  :root[data-theme="dark"] { --bg:#0F1917; --bg-alt:#13201D; --surface:#182623; --border:#2A3733;
+    --text:#E9E9E1; --text-soft:#9BA79F; --accent:#D5A458; --accent-ink:#E4BC79;
+    --brand:#3B7C73; --brand-2:#4E948A; --on-brand:#0F1917; }
+  :root[data-theme="light"] { --bg:#F4F1E8; --bg-alt:#EDE9DC; --surface:#FBFAF4; --border:#E1DCCE;
+    --text:#14201E; --text-soft:#5D655F; --accent:#B57F35; --accent-ink:#9A6A28;
+    --brand:#1E4A45; --brand-2:#2C635C; --on-brand:#F4F1E8; }
+
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans);
+    font-size:var(--step); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  .wrap { width:100%; max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+  h1,h2,h3 { font-family:var(--serif); font-weight:600; line-height:1.16; letter-spacing:-0.01em; text-wrap:balance; }
+  h1 { font-size:clamp(1.8rem,1.3rem+2.4vw,2.7rem); margin:0 0 0.7rem; }
+  h2 { font-size:clamp(1.4rem,1.1rem+1.4vw,1.9rem); margin:0 0 0.8rem; }
+  p { margin:0 0 1rem; }
+  .brandline { font-family:var(--serif); font-size:1rem; color:var(--brand-2);
+    display:flex; align-items:baseline; gap:0.5em; }
+  .brandline b { font-weight:600; color:var(--text); }
+  .brandline span { font-family:var(--sans); font-size:0.68rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--text-soft); }
+  .eyebrow { font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+    font-weight:700; color:var(--accent-ink); margin:0 0 0.8rem;
+    display:inline-flex; align-items:center; gap:0.55em; }
+  .eyebrow::before { content:""; width:24px; height:1.5px; background:var(--accent); }
+  .lead { color:var(--text-soft); font-size:1.06em; }
+  .muted { color:var(--text-soft); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5em;
+    background:var(--brand); color:var(--on-brand); font-family:var(--sans); font-size:1rem; font-weight:600;
+    padding:0.9em 1.5em; border:0; border-radius:2px; cursor:pointer; text-decoration:none;
+    transition:background .18s, transform .18s; }
+  .btn:hover { background:var(--brand-2); transform:translateY(-1px); }
+  .btn:disabled { opacity:0.45; cursor:not-allowed; transform:none; }
+  .btn-accent { background:var(--accent); color:#fff; }
+  .btn-accent:hover { background:var(--accent-ink); }
+  .btn-ghost { background:transparent; color:var(--brand-2); border:1px solid var(--border); }
+  .btn-ghost:hover { background:var(--bg-alt); }
+
+  section.screen { padding:clamp(34px,6vw,64px) 0; }
+  [hidden] { display:none !important; }
+
+  /* intro */
+  .attr { font-size:0.85rem; color:var(--text-soft); border-left:2px solid var(--accent);
+    padding-left:0.9em; margin:1.4rem 0; font-style:italic; }
+  .modes { display:grid; gap:12px; margin:1.6rem 0; }
+  .mode { text-align:left; background:var(--surface); border:1px solid var(--border);
+    border-radius:4px; padding:1.1rem 1.2rem; cursor:pointer; display:grid; gap:0.25rem;
+    transition:border-color .15s, box-shadow .15s; }
+  .mode:hover { border-color:var(--accent); }
+  .mode.sel { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
+  .mode b { font-family:var(--serif); font-size:1.15rem; font-weight:600; }
+  .mode span { font-size:0.92rem; color:var(--text-soft); }
+  .note { font-size:0.85rem; color:var(--text-soft); background:var(--bg-alt);
+    border:1px solid var(--border); border-radius:4px; padding:0.8rem 1rem; margin-top:1.2rem; }
+
+  /* progress */
+  .progress { position:sticky; top:0; z-index:10; background:var(--bg);
+    border-bottom:1px solid var(--border); padding:10px 0; }
+  .progress .bar { height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+  .progress .fill { height:100%; background:var(--accent); width:0%; transition:width .25s; }
+  .progress .lbl { font-size:0.8rem; color:var(--text-soft); margin-top:6px; display:flex; justify-content:space-between; }
+
+  /* questions */
+  .block-title { margin:2rem 0 0.4rem; }
+  .block-title .eyebrow { margin-bottom:0.3rem; }
+  .q { background:var(--surface); border:1px solid var(--border); border-radius:4px;
+    padding:1.15rem 1.2rem; margin:14px 0; }
+  .q.unans-hi { border-color:var(--accent); box-shadow:0 0 0 2px rgba(181,127,53,0.25); }
+  .q .qnum { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-ink); font-weight:700; }
+  .q .qtext { font-family:var(--serif); font-size:1.14rem; margin:0.3rem 0 0.9rem; line-height:1.3; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; align-items:flex-start; gap:0.7em; padding:0.7rem 0.8rem;
+    border:1px solid var(--border); border-radius:3px; cursor:pointer; background:var(--bg);
+    transition:border-color .12s, background .12s; }
+  .opt:hover { border-color:var(--accent); }
+  .opt.sel { border-color:var(--accent); background:var(--bg-alt); }
+  .opt input { margin-top:0.28em; accent-color:var(--accent); flex:0 0 auto; }
+  .opt .ol b { font-weight:600; }
+  .submit-row { margin:2rem 0 0; display:grid; gap:10px; }
+
+  /* results */
+  .summary { background:var(--brand); color:var(--on-brand); border-radius:4px;
+    padding:clamp(22px,4vw,34px); margin:0 0 1.6rem; }
+  .summary h2 { color:var(--on-brand); }
+  .summary .eyebrow { color:var(--accent); }
+  .summary .eyebrow::before { background:var(--accent); }
+  .summary ul { margin:0.6rem 0 0; padding:0; list-style:none; display:grid; gap:0.6rem; }
+  .summary li { display:grid; grid-template-columns:auto 1fr; gap:0.6em; align-items:baseline; }
+  .summary li::before { content:"◆"; color:var(--accent); font-size:0.8em; }
+  .summary li b { color:var(--on-brand); }
+  .res-block { margin:1.8rem 0 0; }
+  .res-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:3px; padding:0.95rem 1.1rem; margin:10px 0; }
+  .res-card .rc-name { font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-soft); font-weight:700; }
+  .res-card .rc-pole { font-family:var(--serif); font-size:1.14rem; font-weight:600; margin:0.15rem 0 0.35rem; color:var(--brand-2); }
+  .res-card .rc-mean { font-size:0.96rem; color:var(--text-soft); margin:0; }
+
+  .cta { background:var(--bg-alt); border:1px solid var(--border); border-radius:4px;
+    padding:clamp(22px,4vw,32px); margin:2rem 0 0; }
+  .cta h2 { margin-bottom:0.5rem; }
+  .cta-grid { display:grid; gap:12px; margin-top:1.2rem; }
+  .cta-card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1.1rem; }
+  .cta-card h3 { font-family:var(--serif); font-size:1.12rem; margin:0 0 0.3rem; }
+  .cta-card p { font-size:0.92rem; color:var(--text-soft); margin:0 0 0.9rem; }
+  .cta-card .btn { width:100%; }
+  .disclaimer { font-size:0.82rem; color:var(--text-soft); margin-top:1.6rem; font-style:italic; }
+
+  footer { padding:36px 0 52px; margin-top:2.4rem; border-top:1px solid var(--border);
+    text-align:center; color:var(--text-soft); font-size:0.84rem; }
+  footer .nm { font-family:var(--serif); color:var(--text); font-size:1rem; margin-bottom:0.4rem; }
+  footer .socials a { color:var(--brand-2); text-decoration:none; font-weight:600; }
+  footer .socials a:hover { text-decoration:underline; }
+
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+    background:var(--ink); color:var(--paper); padding:0.7em 1.1em; border-radius:4px;
+    font-size:0.9rem; box-shadow:0 6px 24px rgba(0,0,0,.25); z-index:50; }
+
+  @media print {
+    .noprint { display:none !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .summary { background:#f0ede3; color:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .summary h2, .summary li b { color:#000; }
+    .res-card { break-inside:avoid; border-left-color:#000; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<section class="screen" id="intro">
+  <div class="wrap">
+    <div class="brandline"><b>Тетяна Біла</b> <span>PCC · ICF</span></div>
+    <p class="eyebrow" style="margin-top:1.4rem;">HR-інструмент</p>
+    <h1>Метапрограмний профіль</h1>
+    <p class="lead">Як людина мислить, ухвалює рішення й реагує — за моделлю <b>51 метапрограми</b>. Тест дає профіль співробітника чи кандидата: сильні патерни мислення й під які задачі вони підходять.</p>
+    <p class="attr">За моделлю метапрограм Л. М. Холла та Б. Боденхамера («Figuring Out People»). Адаптація українською.</p>
+
+    <h2 style="margin-top:2rem;">Оберіть режим</h2>
+    <div class="modes">
+      <button class="mode" data-mode="self">
+        <b>Самооцінка</b>
+        <span>Проходить сам співробітник / кандидат — відповідає про себе.</span>
+      </button>
+      <button class="mode" data-mode="hr">
+        <b>Оцінка HR / керівником</b>
+        <span>Ви оцінюєте співробітника — відповідаєте, спостерігаючи за ним.</span>
+      </button>
+    </div>
+
+    <p class="note">🔒 Тест рахує все у вашому браузері. Нічого нікуди не надсилається й не зберігається. Це <b>тизер</b>: ви одразу бачите полюси й короткий сенс. Детальний HR-звіт (розбір під ролі, командна динаміка, рекомендації) — окрема послуга Тетяни.</p>
+
+    <p style="margin-top:1.6rem;"><button class="btn btn-accent" id="startBtn" disabled>Почати тест →</button></p>
+    <p class="muted" style="font-size:0.85rem;">Спершу оберіть режим вище.</p>
+  </div>
+</section>
+
+<!-- ===== TEST ===== -->
+<section class="screen" id="test" hidden>
+  <div class="progress noprint">
+    <div class="wrap">
+      <div class="bar"><div class="fill" id="pfill"></div></div>
+      <div class="lbl"><span id="plbl">0 / 0</span><span id="pmode"></span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h1 style="margin-top:1.4rem;">Відповідайте, як ближче до правди</h1>
+    <p class="lead" id="testHint">Обирайте варіант, що найточніше описує звичну поведінку. Немає «правильних» відповідей.</p>
+    <div id="questions"></div>
+    <div class="submit-row noprint">
+      <button class="btn btn-accent" id="submitBtn">Показати профіль →</button>
+      <button class="btn btn-ghost" id="backIntro">← Змінити режим</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section class="screen" id="results" hidden>
+  <div class="wrap">
+    <div class="brandline noprint"><b>Тетяна Біла</b> <span>PCC · ICF</span></div>
+    <p class="eyebrow" style="margin-top:1.2rem;">Метапрограмний профіль</p>
+    <h1 id="resTitle">Профіль</h1>
+    <div id="summary"></div>
+    <div id="resBody"></div>
+
+    <div class="cta noprint">
+      <p class="eyebrow">Наступний крок</p>
+      <h2>Отримати повний розбір</h2>
+      <p class="muted">Це короткий тизер. Повний HR-звіт — це глибокі описи кожної метапрограми, розбір під конкретні ролі й задачі, ризики та рекомендації, а для команди — карта сумісності.</p>
+      <div class="cta-grid">
+        <div class="cta-card">
+          <h3>Для компаній та HR</h3>
+          <p>Детальний розбір профілю співробітника/кандидата або консультація для команди.</p>
+          <a class="btn" href="https://t.me/bila_coach" target="_blank" rel="noopener">Замовити розбір →</a>
+        </div>
+        <div class="cta-card">
+          <h3>Індивідуально</h3>
+          <p>Персональна сесія, щоб зрозуміти свій профіль і як його застосувати.</p>
+          <a class="btn btn-accent" href="https://calendly.com/shampsita/60min" target="_blank" rel="noopener">Обрати час →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-row noprint">
+      <button class="btn btn-ghost" id="printBtn">🖨 Друк / зберегти PDF</button>
+      <button class="btn btn-ghost" id="retake">↺ Пройти ще раз</button>
+    </div>
+
+    <p class="disclaimer">Це орієнтир-тизер, а не клінічна діагностика. Метапрограми — гнучкі патерни, що змінюються з контекстом. Повний висновок під ролі формується у платному звіті. Методика: Л. М. Холл, Б. Боденхамер.</p>
+  </div>
+</section>
+
+<footer class="noprint">
+  <div class="wrap">
+    <p class="nm">Тетяна Біла</p>
+    <p>Сертифікований коуч ICF · рівень PCC · робота з людьми, командами й станом</p>
+    <p class="socials">
+      <a href="https://t.me/bila_coach" target="_blank" rel="noopener">Telegram</a> ·
+      <a href="https://www.instagram.com/tetiana_bila_coach/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://www.linkedin.com/in/tetiana-bila-icfcoach" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p style="font-size:0.78rem;opacity:0.8;">© 2026 Тетяна Біла. Адаптація методики метапрограм українською.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== ДАНІ: Блок 1 — «Ментальні» метапрограми (№1–12) =====
+   Наступні блоки (2–5) додаються сюди ж. */
+var BLOCKS = [
+  { key:'mental', title:'Ментальні', sub:'Мислення, сортування, сприйняття (№1–12)' },
+  { key:'emo',    title:'Емоційні', sub:'№13–19 (буде додано)' },
+  { key:'will',   title:'Вольові', sub:'№20–28 (буде додано)' },
+  { key:'react',  title:'Реакцій', sub:'№29–39 (буде додано)' },
+  { key:'self',   title:'«Self» / цінності', sub:'№40–51 (буде додано)' }
+];
+
+var QUESTIONS = [
+  { id:1, cat:'mental', name:'Розмір чанка',
+    q:{ self:'Тобі комфортніше спершу бачити загальну картину чи одразу конкретні деталі?',
+        hr:'Співробітнику комфортніше спершу бачити загальну картину чи одразу конкретні деталі?' },
+    poles:[
+      { key:'global',   label:'Загальна картина', meaning:'Мислить від цілого до частин: стратегія, концепції, великий контекст. Деталі — потім.' },
+      { key:'specific', label:'Конкретика й деталі', meaning:'Мислить від частин: кроки, факти, точні деталі. Загальне складається з конкретного.' }
+    ] },
+  { id:2, cat:'mental', name:'Тип зв’язки',
+    q:{ self:'Коли дивишся на нову ситуацію, що помічаєш першим?',
+        hr:'Коли співробітник дивиться на нову ситуацію, що він помічає першим?' },
+    poles:[
+      { key:'match',    label:'Спільне, збіги', meaning:'Насамперед бачить схожість і те, що поєднує. Цінує стабільність і спадкоємність.' },
+      { key:'mismatch', label:'Відмінності, винятки', meaning:'Насамперед бачить різницю й невідповідності. Швидко помічає помилки й що не так.' }
+    ] },
+  { id:3, cat:'mental', name:'Репрезентативна система',
+    q:{ self:'У якому «форматі» ти найкраще сприймаєш і памʼятаєш інформацію?',
+        hr:'У якому «форматі» співробітник найкраще сприймає й памʼятає інформацію?' },
+    poles:[
+      { key:'visual',      label:'Візуально — образи, схеми', meaning:'Думає образами; важлива візуалізація, схеми, як щось виглядає.' },
+      { key:'audial',      label:'На слух — мова, звук', meaning:'Орієнтується на звук і мову; важливо, як щось звучить, обговорення.' },
+      { key:'kinesthetic', label:'Через дію й відчуття', meaning:'Спирається на відчуття й дію; важливо спробувати, відчути на практиці.' },
+      { key:'digital',     label:'Через логіку й внутрішній діалог', meaning:'Спирається на слова, логіку, внутрішній аналіз; важливий сенс і послідовність.' }
+    ] },
+  { id:4, cat:'mental', name:'Стиль збору інформації',
+    q:{ self:'Обмірковуючи задачу, ти радше зосереджений(а) на зовнішньому чи занурюєшся в себе?',
+        hr:'Обмірковуючи задачу, співробітник радше зосереджений на зовнішньому чи занурюється в себе?' },
+    poles:[
+      { key:'uptime',   label:'Назовні, тут-і-зараз', meaning:'Увага на зовнішньому світі, реагує швидко, «в моменті», добре зчитує оточення.' },
+      { key:'downtime', label:'Всередину, в себе', meaning:'Занурюється у власні думки й досвід, потребує часу подумати, перш ніж діяти.' }
+    ] },
+  { id:5, cat:'mental', name:'Епістемологічний тип',
+    q:{ self:'Чому ти більше довіряєш, ухвалюючи рішення?',
+        hr:'Чому співробітник більше довіряє, ухвалюючи рішення?' },
+    poles:[
+      { key:'sensor',    label:'Фактам і досвіду', meaning:'Спирається на конкретні дані, перевірене, практичне «що є насправді».' },
+      { key:'intuitive', label:'Ідеям і можливостям', meaning:'Спирається на здогади, патерни, потенціал, «що могло б бути».' }
+    ] },
+  { id:6, cat:'mental', name:'Перцептивні категорії',
+    q:{ self:'Ти радше бачиш речі як «або-або» чи як відтінки?',
+        hr:'Співробітник радше бачить речі як «або-або» чи як відтінки?' },
+    poles:[
+      { key:'polarity',  label:'Чітко: або-або', meaning:'Мислить полярностями (так/ні, правильно/неправильно). Цінує ясність і однозначність.' },
+      { key:'continuum', label:'Відтінки, спектр', meaning:'Бачить градації й проміжні варіанти, «залежить від контексту».' }
+    ] },
+  { id:7, cat:'mental', name:'Сценарне мислення',
+    q:{ self:'Уявляючи, як складеться справа, до чого схиляєшся?',
+        hr:'Уявляючи, як складеться справа, до чого схиляється співробітник?' },
+    poles:[
+      { key:'best',  label:'Найкращий сценарій (оптиміст)', meaning:'Схильний бачити можливості й позитивний результат; надихається перспективою.' },
+      { key:'worst', label:'Найгірший сценарій (песиміст)', meaning:'Схильний прораховувати ризики й що може піти не так; готується до проблем.' }
+    ] },
+  { id:8, cat:'mental', name:'Перцептивна стійкість',
+    q:{ self:'Наскільки легко нова інформація змінює твоє бачення ситуації?',
+        hr:'Наскільки легко нова інформація змінює бачення ситуації у співробітника?' },
+    poles:[
+      { key:'permeable',   label:'Гнучке сприйняття', meaning:'Легко переглядає погляд під новими фактами; відкритий, але може бути мінливим.' },
+      { key:'impermeable', label:'Стійке сприйняття', meaning:'Тримається свого бачення; стабільний, але важче переконати новим.' }
+    ] },
+  { id:9, cat:'mental', name:'Тип фокусування',
+    q:{ self:'Наскільки легко тебе відволікти від справи?',
+        hr:'Наскільки легко відволікти співробітника від справи?' },
+    poles:[
+      { key:'screening',    label:'Стійкий до перешкод', meaning:'Легко фільтрує зайве, глибоко концентрується, майже не помічає відволікань.' },
+      { key:'nonscreening', label:'Чутливий до середовища', meaning:'Помічає все довкола, уважний до деталей оточення, але легше відволікається.' }
+    ] },
+  { id:10, cat:'mental', name:'Філософська спрямованість',
+    q:{ self:'Що тебе більше цікавить у проблемі?',
+        hr:'Що більше цікавить співробітника у проблемі?' },
+    poles:[
+      { key:'why', label:'Причини — «чому»', meaning:'Хоче зрозуміти витоки й підстави, «чому так»; орієнтований на сенс і пояснення.' },
+      { key:'how', label:'Процес — «як»', meaning:'Хоче зрозуміти, як вирішити: механізм, кроки; орієнтований на дію.' }
+    ] },
+  { id:11, cat:'mental', name:'Структурування реальності',
+    q:{ self:'Ти сприймаєш речі радше як стабільні категорії чи як процеси, що змінюються?',
+        hr:'Співробітник сприймає речі радше як стабільні категорії чи як процеси, що змінюються?' },
+    poles:[
+      { key:'static',  label:'Категорії, стабільність', meaning:'Бачить світ через чіткі означення й класи («це — таке»); любить визначеність.' },
+      { key:'process', label:'Процеси, динаміка', meaning:'Бачить світ як рух і зміну («це стає»); уважний до контексту й розвитку.' }
+    ] },
+  { id:12, cat:'mental', name:'Канал комунікації',
+    q:{ self:'Чому ти більше довіряєш у спілкуванні?',
+        hr:'Чому співробітник більше довіряє у спілкуванні?' },
+    poles:[
+      { key:'verbal',    label:'Словам, змісту', meaning:'Орієнтується насамперед на самі слова й логіку сказаного.' },
+      { key:'nonverbal', label:'Тону й мові тіла', meaning:'Орієнтується на інтонацію, вираз обличчя, невербальні сигнали.' },
+      { key:'balanced',  label:'І те, й те (баланс)', meaning:'Однаково зчитує слова й невербаліку, звіряє їх між собою.' }
+    ] }
+];
+
+/* ===== РУШІЙ ===== */
+var state = { mode:null, answers:{} };
+var $ = function(s){ return document.querySelector(s); };
+
+// intro: mode selection
+document.querySelectorAll('.mode').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.mode').forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+    state.mode = b.dataset.mode;
+    $('#startBtn').disabled = false;
+  });
+});
+
+$('#startBtn').addEventListener('click', startTest);
+$('#backIntro').addEventListener('click', function(){ show('intro'); });
+$('#submitBtn').addEventListener('click', submitTest);
+$('#retake').addEventListener('click', function(){ state.answers={}; show('intro'); window.scrollTo(0,0); });
+$('#printBtn').addEventListener('click', function(){ window.print(); });
+
+function show(id){
+  ['intro','test','results'].forEach(function(s){ $('#'+s).hidden = (s!==id); });
+}
+
+function startTest(){
+  renderQuestions();
+  $('#pmode').textContent = state.mode==='self' ? 'Режим: самооцінка' : 'Режим: оцінка HR';
+  updateProgress();
+  show('test');
+  window.scrollTo(0,0);
+}
+
+function renderQuestions(){
+  var host = $('#questions');
+  host.innerHTML = '';
+  BLOCKS.forEach(function(blk){
+    var qs = QUESTIONS.filter(function(q){ return q.cat===blk.key; });
+    if(!qs.length) return;
+    var bt = document.createElement('div');
+    bt.className = 'block-title';
+    bt.innerHTML = '<p class="eyebrow">'+blk.title+'</p><p class="muted" style="margin:0;font-size:0.9rem;">'+blk.sub+'</p>';
+    host.appendChild(bt);
+    qs.forEach(function(q){
+      var card = document.createElement('div');
+      card.className = 'q';
+      card.id = 'q'+q.id;
+      var opts = q.poles.map(function(p){
+        return '<label class="opt" data-q="'+q.id+'" data-k="'+p.key+'">'+
+          '<input type="radio" name="q'+q.id+'" value="'+p.key+'">'+
+          '<span class="ol"><b>'+p.label+'</b></span></label>';
+      }).join('');
+      card.innerHTML = '<div class="qnum">№'+q.id+' · '+q.name+'</div>'+
+        '<div class="qtext">'+q.q[state.mode]+'</div>'+
+        '<div class="opts">'+opts+'</div>';
+      host.appendChild(card);
+    });
+  });
+  host.querySelectorAll('.opt').forEach(function(o){
+    o.addEventListener('click', function(){
+      var qid = o.dataset.q;
+      state.answers[qid] = o.dataset.k;
+      var card = document.getElementById('q'+qid);
+      card.classList.remove('unans-hi');
+      card.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+      o.classList.add('sel');
+      o.querySelector('input').checked = true;
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress(){
+  var total = QUESTIONS.length;
+  var done = Object.keys(state.answers).length;
+  $('#pfill').style.width = (total? Math.round(done/total*100):0)+'%';
+  $('#plbl').textContent = done+' / '+total;
+}
+
+function submitTest(){
+  var unanswered = QUESTIONS.filter(function(q){ return !state.answers[q.id]; });
+  if(unanswered.length){
+    QUESTIONS.forEach(function(q){
+      var c = document.getElementById('q'+q.id);
+      if(c) c.classList.toggle('unans-hi', !state.answers[q.id]);
+    });
+    var first = document.getElementById('q'+unanswered[0].id);
+    if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    toast('Лишилось відповісти: '+unanswered.length+' пит.');
+    return;
+  }
+  renderResults();
+  show('results');
+  window.scrollTo(0,0);
+}
+
+function poleOf(q){
+  var k = state.answers[q.id];
+  return q.poles.filter(function(p){ return p.key===k; })[0];
+}
+
+function renderResults(){
+  $('#resTitle').textContent = state.mode==='self' ? 'Твій метапрограмний профіль' : 'Метапрограмний профіль співробітника';
+
+  // summary: перші 5 як «яскраві риси» (тимчасово; уточнимо логіку топ-рис пізніше)
+  var picks = QUESTIONS.slice(0,5).map(function(q){
+    var p = poleOf(q);
+    return '<li><span><b>'+q.name+':</b> '+p.label+'</span></li>';
+  }).join('');
+  $('#summary').innerHTML =
+    '<div class="summary"><p class="eyebrow">Коротко</p>'+
+    '<h2>Яскраві риси</h2>'+
+    '<ul>'+picks+'</ul></div>';
+
+  // full profile by block
+  var body = '';
+  BLOCKS.forEach(function(blk){
+    var qs = QUESTIONS.filter(function(q){ return q.cat===blk.key && state.answers[q.id]; });
+    if(!qs.length) return;
+    var cards = qs.map(function(q){
+      var p = poleOf(q);
+      return '<div class="res-card"><div class="rc-name">№'+q.id+' · '+q.name+'</div>'+
+        '<div class="rc-pole">'+p.label+'</div>'+
+        '<p class="rc-mean">'+p.meaning+'</p></div>';
+    }).join('');
+    body += '<div class="res-block"><p class="eyebrow">'+blk.title+'</p>'+cards+'</div>';
+  });
+  $('#resBody').innerHTML = body;
+}
+
+function toast(msg){
+  var t = document.createElement('div');
+  t.className='toast'; t.textContent=msg; document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 2600);
+}
+
+// анти-скидання теми не потрібне; сторінка проста
+</script>
+</body>
+</html>
